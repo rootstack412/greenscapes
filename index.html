@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenScapes Pro | Premium Lawn Care & Landscaping</title>
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2d6a4f;
+            --primary-light: #40916c;
+            --primary-dark: #1b4332;
+            --accent: #d8f3dc;
+            --text-dark: #2d3142;
+            --text-light: #f4f5f6;
+            --bg-light: #f9fbf9;
+            --bg-white: #ffffff;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: var(--bg-white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--primary-light);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .btn-nav {
+            background-color: var(--primary);
+            color: var(--text-light) !important;
+            padding: 10px 20px;
+            border-radius: 6px;
+        }
+
+        .btn-nav:hover {
+            background-color: var(--primary-light);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(27, 67, 50, 0.7), rgba(27, 67, 50, 0.5)), url('https://images.unsplash.com/photo-1558904541-efa8c3a30fc9?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            color: var(--text-light);
+            padding: 140px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--primary-light);
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 14px 32px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background-color: #52b788;
+            transform: translateY(-2px);
+        }
+
+        /* --- Services Section --- */
+        .services {
+            padding: 90px 0;
+            background-color: var(--bg-white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 38px;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: #6c757d;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--bg-light);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .service-content {
+            padding: 24px;
+        }
+
+        .service-content h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .service-content p {
+            font-size: 15px;
+            color: #5a6065;
+            margin-bottom: 16px;
+        }
+
+        .service-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        /* --- Testimonials Section --- */
+        .testimonials {
+            padding: 90px 0;
+            background-color: var(--bg-light);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--bg-white);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: "“";
+            font-family: 'Playfair Display', serif;
+            font-size: 80px;
+            color: var(--accent);
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            line-height: 1;
+            z-index: 1;
+        }
+
+        .testimonial-text {
+            position: relative;
+            z-index: 2;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #4a4e69;
+        }
+
+        .testimonial-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .client-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: #ddd;
+            object-fit: cover;
+        }
+
+        .client-info h4 {
+            font-size: 16px;
+            color: var(--primary-dark);
+        }
+
+        .client-info span {
+            font-size: 13px;
+            color: #8d99ae;
+        }
+
+        /* --- Booking Section --- */
+        .booking {
+            padding: 90px 0;
+            background-color: var(--bg-white);
+        }
+
+        .booking-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            background-color: var(--bg-light);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .booking-info-pane {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .booking-info-pane h3 {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .booking-info-pane p {
+            margin-bottom: 32px;
+            opacity: 0.9;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            background-color: rgba(255,255,255,0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .booking-form-pane {
+            padding: 48px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #dcdcdc;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            padding: 60px 0 30px;
+            font-size: 14px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            color: var(--text-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* --- Modal Confirmation --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--bg-white);
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-icon {
+            width: 64px;
+            height: 64px;
+            background-color: var(--accent);
+            color: var(--primary-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 20px;
+        }
+
+        .modal h3 {
+            font-size: 26px;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .modal p {
+            color: #6c757d;
+            margin-bottom: 24px;
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .booking-wrapper { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; gap: 0; }
+            nav ul { display: none; } /* Simplified for prototype */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">🌿 GreenScapes<span>Pro</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#booking" class="btn-nav">Book Online</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>We Cultivate Vibrant, Healthy Outdoor Spaces</h1>
+            <p>Professional lawn care, precision landscaping, and reliable maintenance tailored to your property.</p>
+            <a href="#booking" class="btn-primary">Schedule a Free Estimate</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Premium Services</h2>
+                <p>Everything you need to keep your lawn and landscape immaculate throughout the seasons.</p>
+            </div>
+            
+            <div class="services-grid">
+    <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1533460004989-cef01064af7e?q=80&w=600&auto=format&fit=crop" alt="Lawn Mowing" class="service-img">
+        <div class="service-content">
+            <h3>Scheduled Lawn Care</h3>
+            <p>Precision mowing, edging, and string-trimming on a weekly or bi-weekly cadence to maintain peak turf health.</p>
+            <div class="service-price">Starting at $45 / visit</div>
+        </div>
+    </div>
+    <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?q=80&w=600&auto=format&fit=crop" alt="Landscaping" class="service-img">
+        <div class="service-content">
+            <h3>Landscape Design & Install</h3>
+            <p>Transform your property with custom garden bed creation, structural plantings, and premium mulch application.</p>
+            <div class="service-price">Custom Quotes Available</div>
+        </div>
+    </div>
+    <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?q=80&w=600&auto=format&fit=crop" alt="Fertilization" class="service-img">
+        <div class="service-content">
+            <h3>Fertilization & Weed Control</h3>
+            <p>Targeted seasonal nutrient programs and eco-conscious weed mitigation designed for local soil profiles.</p>
+            <div class="service-price">Starting at $75 / treatment</div>
+        </div>
+    </div>
+</div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Your Neighbors Say</h2>
+                <p>We pride ourselves on exceptional craftsmanship and consistent, dependable communication.</p>
+            </div>
+
+            <div class="testimonial-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The crew is incredibly thorough. They don't just mow; they crisp up the edges perfectly and always clean down my driveway before leaving. Highly recommend!"</p>
+                    <div class="testimonial-meta">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop" alt="Sarah M." class="client-avatar">
+                        <div class="client-info">
+                            <h4>Sarah M.</h4>
+                            <span>Residential Client</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"We hired GreenScapes for a complete front yard landscape redesign. The consultation was insightful, and the execution completely transformed our curb appeal."</p>
+                    <div class="testimonial-meta">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop" alt="David K." class="client-avatar">
+                        <div class="client-info">
+                            <h4>David K.</h4>
+                            <span>Property Owner</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="booking">
+        <div class="container">
+            <div class="booking-wrapper">
+                
+                <!-- Left Pane: Info -->
+                <div class="booking-info-pane">
+                    <h3>Book Your Service</h3>
+                    <p>Select your required service and preferred timeframe. Our office will verify availability and confirm your scheduled slot within 2 business hours.</p>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>(555) 348-7964</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>service@greenscapespro.fict</div>
+                    </div>
+                </div>
+
+                <!-- Right Pane: Interactive Form -->
+                <div class="booking-form-pane">
+                    <form id="bookingForm" onsubmit="handleBookingSubmit(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" required placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" required placeholder="(555) 000-0000">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" required placeholder="john@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="serviceType">Required Service *</label>
+                            <select id="serviceType" required>
+                                <option value="" disabled selected>Select a service...</option>
+                                <option value="mowing">Scheduled Lawn Maintenance</option>
+                                <option value="design">Landscape Design & Installation</option>
+                                <option value="fertilization">Fertilization & Weed Control</option>
+                                <option value="cleanup">Seasonal Clean-Up (Spring/Fall)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="preferredDate">Preferred Date *</label>
+                                <input type="date" id="preferredDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="preferredTime">Preferred Time *</label>
+                                <select id="preferredTime" required>
+                                    <option value="" disabled selected>Select timeframe...</option>
+                                    <option value="morning">Morning (7 AM - 12 PM)</option>
+                                    <option value="afternoon">Afternoon (12 PM - 5 PM)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notes">Special Instructions or Property Details</label>
+                            <textarea id="notes" rows="3" placeholder="Let us know about gate codes, pets, or specific problem areas..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="width: 100%;">Submit Booking Request</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>🌿 GreenScapes Pro</h4>
+                    <p style="opacity: 0.7; margin-top: 10px;">Dedicated to elite lawn health and landscape design mechanics.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#booking">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Service Hours</h4>
+                    <ul style="opacity: 0.7;">
+                        <li>Mon - Fri: 7:00 AM - 6:00 PM</li>
+                        <li>Sat: 8:00 AM - 4:00 PM</li>
+                        <li>Sun: Closed</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 GreenScapes Pro LLC. Fictitious Demo Mockup.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Confirmation Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon">✓</div>
+            <h3>Request Received!</h3>
+            <p>Thank you, <span id="modalClientName"></span>. Your request for <span id="modalServiceType"></span> has been logged. We will review your preferred date and contact you shortly.</p>
+            <button class="btn-primary" onclick="closeModal()">Close Window</button>
+        </div>
+    </div>
+
+    <!-- JavaScript Handling Form Interactions -->
+    <script>
+        // Restrict date input picker to future dates only
+        const dateInput = document.getElementById('preferredDate');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+
+            // Extract form inputs to simulate state management
+            const name = document.getElementById('fullName').value;
+            const serviceSelect = document.getElementById('serviceType');
+            const serviceText = serviceSelect.options[serviceSelect.selectedIndex].text;
+
+            // Map data attributes directly into the modal UI components
+            document.getElementById('modalClientName').textContent = name;
+            document.getElementById('modalServiceType').textContent = serviceText;
+
+            // Trigger visual overlay confirmation state
+            const modal = document.getElementById('successModal');
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('successModal');
+            modal.style.display = 'none';
+            
+            // Clean application form data fields post-transaction
+            document.getElementById('bookingForm').reset();
+        }
+
+        // Window interaction to close modal when clicking outside elements
+        window.onclick = function(event) {
+            const modal = document.getElementById('successModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
